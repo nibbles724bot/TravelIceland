@@ -7,7 +7,7 @@
     --card: #fff;
     --lift: 0 6px 22px rgba(91, 60, 110, .1);
     --safe-b: env(safe-area-inset-bottom, 0px);
-    --mobile-nav-height: calc(94px + var(--safe-b));
+    --mobile-nav-height: calc(76px + var(--safe-b));
     --strip-height: 76px;
     --chrome-offset: calc(var(--header-height) + 14px);
   }
@@ -33,13 +33,14 @@
     background: #ffe1e6; color: #a3203f; font-size: 14px; text-decoration: none;
   }
 
-  /* ---- 懸浮分頁列 ---- */
+  /* ---- 分頁列：貼齊底部 ----
+     底色不透明，Safari 才會把它延伸到網址列後面；:after 補滿列以下的區域。 */
   .mobile-sheet-nav {
-    inset: auto 12px calc(10px + var(--safe-b)); grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 2px; padding: 6px; border-radius: 28px; background: rgba(255, 255, 255, .94);
-    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    box-shadow: 0 10px 30px rgba(75, 58, 87, .2);
+    inset: auto 0 0; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px;
+    padding: 6px 10px max(4px, calc(var(--safe-b) - 10px)); border-radius: 24px 24px 0 0;
+    background: #fff; box-shadow: 0 -6px 22px rgba(75, 58, 87, .12);
   }
+  .mobile-sheet-nav:after { content: ""; position: absolute; inset: 100% 0 auto; height: 140px; background: #fff; }
   .mobile-sheet-nav button { min-height: 56px; border: 0; border-radius: 22px; transition: transform .12s; }
   .mobile-sheet-nav button:before { font-size: 22px; }
   .mobile-sheet-nav button[aria-current=page] { background: var(--blush); }
@@ -63,7 +64,9 @@
   .app-sheet::backdrop { background: rgba(75, 58, 87, .42); }
   .app-sheet-grip { width: 42px; height: 5px; margin: 0 auto 6px; border-radius: 9px; background: var(--edge); }
   .app-sheet-head { display: flex; align-items: center; justify-content: space-between; }
-  .app-sheet h2 { margin: 0; font-size: 21px; }
+  .app-sheet h2 { margin: 0; font-size: 21px; outline: none; }
+  /* 選單開啟時，網址列後面的底色跟選單一致 */
+  body:has(.app-sheet[open]) .mobile-sheet-nav, body:has(.app-sheet[open]) .mobile-sheet-nav:after { background: var(--paper); }
   .app-sheet h3 { margin: 22px 0 10px; font-size: 14px; color: var(--muted); font-weight: 400; }
   .app-sheet-close { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #f0e6f5; color: var(--ink); font-size: 20px; line-height: 1; }
   .app-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }

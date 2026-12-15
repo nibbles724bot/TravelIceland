@@ -12,7 +12,7 @@
   const extra = { flights: ['✈️', '航班'], budget: ['👛', '預算'], norway: ['⛰️', '挪威'] };
   const sheet = make('dialog', { className: 'app-sheet' }, `
     <div class="app-sheet-grip" aria-hidden="true"></div>
-    <div class="app-sheet-head"><h2 id="app-sheet-title">更多</h2><button type="button" class="app-sheet-close" aria-label="關閉">×</button></div>
+    <div class="app-sheet-head"><h2 id="app-sheet-title" tabindex="-1" autofocus>更多</h2><button type="button" class="app-sheet-close" aria-label="關閉">×</button></div>
     <div class="app-tiles">${Object.entries(extra).map(([id, [icon, name]]) => `<button type="button" class="app-tile" data-app-go="${id}"><span aria-hidden="true">${icon}</span>${name}</button>`).join('')}</div>
     <div class="app-road"><h3>出發前查詢</h3><div class="app-list"></div></div>
     <h3>列印</h3><div class="app-list"><button type="button" data-app-print="#print-current">列印這一頁</button><button type="button" data-app-print="#print">整份行程 PDF</button></div>`);
