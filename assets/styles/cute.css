@@ -1,0 +1,230 @@
+/* 可愛風格：粉彩雪國。只影響螢幕顯示，列印版沿用原本樣式。 */
+@import url("https://fonts.googleapis.com/css2?family=Huninn&display=swap");
+
+@media screen {
+  :root {
+    --ink: #4b3a57;      /* 葡萄可可，取代純黑 */
+    --muted: #75657f;
+    --paper: #fffdfb;
+    --line: #eadff0;
+    --accent: #b03a66;
+    --orange: #ff9fb6;   /* 草莓 */
+    --yellow: #ffdf7e;   /* 奶油 */
+    --blue: #4d8fb8;
+    --sky: #cfecf8;
+    --mint: #c9eedb;
+    --lilac: #e6dafa;
+    --blush: #ffe3ea;
+    --butter: #fff5d2;
+    --edge: #cdb9d8;     /* 柔和外框 */
+    --ui-blue: #e6f5fb;
+    --ui-yellow: var(--butter);
+    --ui-orange: var(--blush);
+    --ui-stroke: 2px solid var(--edge);
+    --puff: 0 4px 0 var(--edge);
+  }
+
+  body, button, input, select {
+    font-family: "Huninn", "jf-openhuninn-2.1", "Yuanti TC", "Arial Rounded MT Bold", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+  body { background: var(--paper); color: var(--ink); }
+  h1, h2, h3 { letter-spacing: .01em; }
+  ::selection { background: var(--orange); }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline-color: #3579a3; }
+  input[type=checkbox] { accent-color: #d95f87; }
+
+  /* ---- 頁首 ---- */
+  header { background: var(--paper); border-bottom: 0; }
+  .brand-bunny, .brand-bunny:before, .brand-bunny:after { border-color: var(--ink); }
+  .brand-bunny { color: #d95f87; }
+  .brand-bunny:before, .brand-bunny:after { background: linear-gradient(var(--orange), var(--orange)) center 4px / 3px 10px no-repeat #fff; }
+  .sheet-nav button { border-radius: 999px; }
+  .sheet-nav button:hover { background: var(--blush); }
+  .sheet-nav button[aria-current=page] { background: var(--orange); border-color: transparent; box-shadow: none; }
+  .road-shortcuts { background: var(--blush); border-bottom: 0; }
+  .road-shortcuts > span { color: var(--muted); }
+  .road-shortcuts a { border-color: transparent; border-radius: 999px; }
+  .road-shortcuts .emergency-link { border-color: #c8405f; color: #a3203f; }
+
+  /* ---- 按鈕與欄位 ---- */
+  .print, .print-current, .tabs button, .month-selector button, .season-filters button,
+  .season-legend button, .tour-plan-filters button, .map-toolbar button, .map-detail-controls button,
+  .travel-mode-filter button, .reminder-toggle, .itinerary-empty button, .tour-search-tools button,
+  .itinerary-view-options button, .week-pager button, .photo-dialog-head button, .photo-dialog-footer button,
+  .tour-table-tools button, .tour-empty button, .checklist-actions button, #ui-toast button, .back-top {
+    border: 2px solid var(--edge); border-radius: 999px; color: var(--ink);
+  }
+  .print, .back-top { background: var(--yellow); border-color: transparent; }
+  .back-top { box-shadow: 0 4px 0 #e5bd4d; }
+  .tabs button:hover, .month-selector button:hover, .season-filters button:hover,
+  .season-legend button:hover, .tour-plan-filters button:hover, .week-pager button:hover { background: var(--blush); }
+  .tabs button[aria-pressed=true], .month-selector button[aria-pressed=true],
+  .season-filters button[aria-pressed=true], .season-legend button[aria-pressed=true],
+  .tour-plan-filters button[aria-pressed=true], .tour-plan-filters button[data-tour-plan=planned][aria-pressed=true],
+  .travel-mode-filter button[aria-pressed=true], .map-toolbar button[aria-pressed=true],
+  .itinerary-view-options button[aria-pressed=true], .checklist-actions button[aria-pressed=true] {
+    background: var(--orange); border-color: var(--orange); color: var(--ink);
+  }
+  .search-field input, .jump-field select, #tour-month { border: 2px solid var(--edge); border-radius: 16px; }
+  .primary {
+    background: var(--orange); border: 0; border-radius: 999px; padding: 15px 32px;
+    font-size: 18px; box-shadow: 0 5px 0 #e0708f; transition: transform .12s, box-shadow .12s;
+  }
+  .primary:active { transform: translateY(5px); box-shadow: 0 0 0 #e0708f; }
+
+  /* ---- 主視覺：天空、雪丘與三位旅伴 ---- */
+  .hero { background: var(--sky); border-bottom: 0; padding-bottom: 0; }
+  .hero .eyebrow { color: #3d6680; letter-spacing: .04em; }
+  .hero-inner { padding-bottom: 110px; }
+  .hero h1 { font-weight: 400; -webkit-text-stroke: 1px currentColor; }
+  .hero .bunny-scene { position: relative; z-index: 1; align-self: end; max-width: 590px; }
+  .hero .bunny-scene svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .hero-caption { display: none; }
+  .overview { border-bottom: 0; }
+  .overview .stat, .overview .stat:first-child { border: 0; border-radius: 26px; padding: 20px 22px; background: var(--blush); }
+  .overview .stat:nth-child(2) { background: var(--butter); }
+  .overview .stat:nth-child(3) { background: var(--mint); }
+  .overview .stat:nth-child(4) { background: var(--lilac); }
+  .stat small { color: var(--ink); }
+
+  /* ---- 兔耳日期牌 ---- */
+  .day-number, .norway-day-number {
+    border: 0; border-radius: 22px; background: var(--orange); z-index: 1;
+  }
+  .day-number { margin-top: 24px; }
+  .day:nth-child(3n+2) .day-number { background: var(--yellow); }
+  .day:nth-child(3n) .day-number { background: #a9dcf0; }
+  .day-number small, .norway-day-number small { color: var(--ink); }
+  .day-number:before, .day-number:after {
+    content: ""; position: absolute; z-index: -1; top: -20px; width: 15px; height: 34px;
+    border-radius: 999px; background: inherit; box-shadow: inset 0 0 0 4px rgba(255,255,255,.45);
+  }
+  .day-number:before { left: 9px; transform: rotate(-9deg); }
+  .day-number:after { right: 9px; transform: rotate(9deg); }
+  .day-mode { border-left: 0; border-radius: 18px; padding: 12px 18px; background: var(--ui-blue); }
+  .day-mode.guided { background: var(--blush); }
+  .day-meta { background: #f8f3fb; border-radius: 22px; }
+  .day-practical { border-top: 2px dotted var(--edge); }
+  .sun-pair > div { border-radius: 14px; border-color: transparent; }
+  .day-practical .supply-tip { background: var(--butter); border-radius: 12px; }
+
+  /* ---- 圖片 ---- */
+  .photo-map, .tour-thumbnail, .month-picture img, .norway-hero img, .storybook-panel { border: 0; }
+  .photo-map { border-radius: 22px; }
+  .tour-thumbnail { border-radius: 14px; }
+  .month-picture img, .norway-hero img, .storybook-panel { border-radius: 28px; }
+  #photo-dialog { border: 0; border-radius: 28px; color: var(--ink); }
+
+  /* ---- 面板 ---- */
+  .note, .budget-highlight, .flight-total { background: var(--butter); border: 0; border-radius: 24px; }
+  .itinerary-tools, .tour-filter-panel, .payment-columns > div { background: #f8f3fb; border: 0; border-radius: 26px; }
+  .itinerary-empty { background: var(--butter); border-radius: 26px; }
+  .route-day-map { background: var(--sky); border: 0; border-radius: 30px; }
+  .route-day-map .journey-map > path:first-of-type { stroke: var(--ink); }
+  .map-day-selector button { border: 0; border-radius: 14px; }
+  .map-day-selector button[aria-pressed=true] { box-shadow: none; }
+  .map-stop-selected .map-stop-badge { fill: #ff9fb6; }
+  #map-day-detail { border: 0; border-radius: 20px; }
+  .map-zoom-hint { background: var(--butter); border-radius: 14px; }
+  .route-list span { border: 0; border-radius: 999px; background: var(--ui-blue); }
+  .route-list span:nth-child(3n+1) { background: var(--blush); }
+  .route-list span:nth-child(3n+2) { background: var(--butter); }
+  .flight-stages { border: 0; border-radius: 30px; }
+  .flight-stages > div { border: 0; background: var(--blush); }
+  .flight-stages > div + div { border: 0; }
+  .flight-stages > div:nth-child(2) { background: #ffedb3; }
+  .flight-stages > div:nth-child(3) { background: var(--sky); }
+  .flight-duration { border: 0; border-radius: 999px; padding: 8px 18px; }
+  .budget-kpis > div { border-bottom: 5px dotted var(--orange); }
+  .budget-kpis > div:nth-child(2) { border-color: #8fcbe4; }
+  .budget-kpis > div:nth-child(3) { border-color: #f2c44c; }
+  .budget-row.total { background: var(--yellow); border: 0; border-radius: 20px; }
+  .budget-row.subtotal { border-top: 2px dotted var(--edge); }
+  .planning { border-top: 0; }
+  .source { border-top: 4px dotted var(--edge); }
+  .checklist label { align-items: center; border: 2px solid var(--edge); border-radius: 20px; background: #fff; }
+  .checklist label:has(input:checked) { background: #effaf4; border-color: #a9dcc0; }
+  .checklist input { accent-color: #d95f87; margin: 0; width: 22px; height: 22px; }
+  .checklist-progress { background: var(--mint); border: 0; border-radius: 20px; }
+  .season-table-scroll { border: 2px solid var(--edge); border-radius: 26px; }
+  .season-table caption { background: var(--butter); }
+  .season-table thead th, .season-table thead th:first-child { background: #f8f3fb; }
+  .season-symbol.available { color: var(--ink); }
+  .season-table tr.tour-planned > th, .season-table tr.tour-planned > td { background: #fff0f3; }
+  .season-table tr.tour-planned > td.september { background: #ffd9e2; }
+  .planned-legend i { background: #ffd9e2; border-color: #d95f87; }
+  #ui-toast { background: var(--butter); border: 2px solid var(--yellow); border-radius: 22px; box-shadow: 0 6px 22px rgba(75,58,87,.18); }
+  .daylight-bars { border: 2px solid var(--edge); border-radius: 26px; }
+  .daylight-track { border-radius: 999px; background: #5d5488; }
+  .daylight-track > span { background: var(--yellow); }
+  .daylight-legend i { background: var(--yellow); }
+  .daylight-legend span + span i { background: #5d5488; }
+  .norway-label, .norway-mode { background: var(--ui-blue); border: 0; border-radius: 999px; padding: 6px 14px; }
+  .norway-facts { background: var(--butter); border: 0; border-radius: 28px; }
+  .norway-scope { background: var(--blush); }
+
+  footer { background: var(--sky); border-top: 0; }
+  .mobile-sheet-nav { border-top: 0; background: var(--paper); box-shadow: 0 -4px 18px rgba(75,58,87,.1); }
+  .mobile-sheet-nav button { background: transparent; border-radius: 18px; color: var(--muted); }
+  .mobile-sheet-nav button[aria-current=page] { background: var(--orange); border-color: transparent; box-shadow: none; color: var(--ink); }
+}
+
+@media screen and (max-width: 760px) {
+  .hero { padding-bottom: 0; }
+  .hero-inner { padding-bottom: 6px; }
+  .hero .bunny-scene { max-width: 340px; align-self: center; }
+  .overview { gap: 10px; }
+  .overview .stat, .overview .stat:first-child { padding: 14px 16px; border-radius: 22px; }
+  .day-number, .norway-day-number { border-radius: 17px; }
+  .day-number:before, .day-number:after { width: 12px; }
+  .day-number:before { left: 6px; }
+  .day-number:after { right: 6px; }
+  .flight-stages, .season-table-scroll { border-radius: 24px; }
+}
+
+/* ---- 手機：少一點固定列、大一點的字與點擊範圍 ---- */
+@media screen and (max-width: 760px) {
+  /* 品牌列隨頁面捲走，只留緊急與路況列，內容多出約 66px */
+  :root { --chrome-offset: calc(var(--safety-height) + 14px); }
+  header { position: relative; }
+  .road-shortcuts { top: 0; }
+  .road-shortcuts a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 13px; font-size: 13px; }
+  .print, .print-current { min-height: 42px; }
+
+  .mobile-sheet-nav button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 54px; padding: 4px 0; font-size: 12px; line-height: 1.35; }
+  .mobile-sheet-nav button:before { font-size: 19px; line-height: 1.2; }
+  [data-mobile-sheet=overview]:before { content: "🐰" / ""; }
+  [data-mobile-sheet=flights]:before { content: "✈️" / ""; }
+  [data-mobile-sheet=itinerary]:before { content: "🚙" / ""; }
+  [data-mobile-sheet=budget]:before { content: "👛" / ""; }
+  [data-mobile-sheet=prepare]:before { content: "🎒" / ""; }
+  [data-mobile-sheet=seasons]:before { content: "🐳" / ""; }
+  [data-mobile-sheet=norway]:before { content: "⛰️" / ""; }
+  :root { --mobile-nav-height: calc(70px + env(safe-area-inset-bottom, 0px)); }
+
+  section { padding-bottom: 40px; }
+  .stat strong { font-size: 17px; letter-spacing: 0; }
+  input[type=search], select, .search-field input, .jump-field select, #tour-month { font-size: 16px; }  /* 避免 iOS 聚焦時自動放大 */
+
+  /* 行程：照片兩欄，單數時第一張滿版；連結好點 */
+  .place-photos, .place-photos:has(> :only-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .place-photo:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .day-meta > span, .day-mode span, .day-sun > small { font-size: 13px; }
+  .day-number small, .norway-day-number small { font-size: 11px; }
+  .day-map-shortcut, .day-link, .preview-photo, .photo-credit { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; margin-top: 0; margin-bottom: 0; }
+  .day-practical a, .norway-links a { display: inline-flex; align-items: center; min-height: 40px; font-size: 13px; }
+  main summary { min-height: 44px; padding-top: 9px; }
+  .map-day-selector button, .itinerary-view-options button, .travel-mode-filter button, .reminder-toggle,
+  .season-legend button, .season-filters button, .tour-plan-filters button, .tour-table-tools button { min-height: 44px; font-size: 13px; }
+
+  /* 地圖：標籤放大；放大檢視左右滑時，控制項留在原位 */
+  .journey-map text[font-size="17"] { font-size: 20px; }
+  .journey-map text[font-size="15"] { font-size: 18px; }
+  .route-day-map > :not(svg) { position: sticky; left: 0; }
+}
+
+/* 小兔眨眼：整頁唯一的自動動態 */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .cute-blink { transform-box: fill-box; transform-origin: center; animation: cute-blink 5s infinite; }
+  @keyframes cute-blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(.1); } }
+}
