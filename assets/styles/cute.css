@@ -27,6 +27,8 @@
   body, button, input, select {
     font-family: "Huninn", "jf-openhuninn-2.1", "Yuanti TC", "Arial Rounded MT Bold", "PingFang TC", "Microsoft JhengHei", sans-serif;
   }
+  /* 粉圓體只有一種粗細；關掉瀏覽器合成粗體，小字才不會糊 */
+  html { font-synthesis: none; }
   body { background: var(--paper); color: var(--ink); }
   h1, h2, h3 { letter-spacing: .01em; }
   ::selection { background: var(--orange); }
@@ -120,10 +122,10 @@
   .itinerary-tools, .tour-filter-panel, .payment-columns > div { background: #f8f3fb; border: 0; border-radius: 26px; }
   .itinerary-empty { background: var(--butter); border-radius: 26px; }
   .route-day-map { background: var(--sky); border: 0; border-radius: 30px; }
-  .route-day-map .journey-map > path:first-of-type { stroke: var(--ink); }
   .map-day-selector button { border: 0; border-radius: 14px; }
   .map-day-selector button[aria-pressed=true] { box-shadow: none; }
-  .map-stop-selected .map-stop-badge { fill: #ff9fb6; }
+  .map-stop-selected .map-stop-badge { fill: #ff9fb6; stroke: var(--ink); stroke-width: 4; }
+  .map-stop:focus-visible .map-stop-badge { stroke: #3579a3; stroke-width: 6; }
   #map-day-detail { border: 0; border-radius: 20px; }
   .map-zoom-hint { background: var(--butter); border-radius: 14px; }
   .route-list span { border: 0; border-radius: 999px; background: var(--ui-blue); }
@@ -218,8 +220,9 @@
   .season-legend button, .season-filters button, .tour-plan-filters button, .tour-table-tools button { min-height: 44px; font-size: 13px; }
 
   /* 地圖：標籤放大；放大檢視左右滑時，控制項留在原位 */
-  .journey-map text[font-size="17"] { font-size: 20px; }
-  .journey-map text[font-size="15"] { font-size: 18px; }
+  .map-stop-name { font-size: 25px; }
+  .map-stop-days { font-size: 25px; }
+  .map-legend { font-size: 22px; }
   .route-day-map > :not(svg) { position: sticky; left: 0; }
 }
 
