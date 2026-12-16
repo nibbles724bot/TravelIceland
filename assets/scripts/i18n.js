@@ -102,16 +102,45 @@
   // 冰島文版改連官方冰島文頁面
   const LINKS = { 'https://umferdin.is/en': 'https://umferdin.is/', 'https://en.vedur.is/': 'https://www.vedur.is/' };
 
-  const picker = document.createElement('label');
+  // 語言選單
+  const picker = document.createElement('div');
   picker.className = 'lang-switch';
   picker.dataset.noI18n = '';
-  picker.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span class="lang-name" aria-hidden="true"></span><span class="lang-code" aria-hidden="true"></span><select aria-label="語言 / Language / Tungumál">${Object.entries(LANGS).map(([id, [name, , tag]]) => `<option value="${id}" lang="${tag}">${name}</option>`).join('')}</select>`;
-  const select = picker.querySelector('select');
+  picker.innerHTML = `<button type="button" class="lang-button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span class="lang-name"></span><span class="lang-code"></span><svg class="lang-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="lang-menu" id="lang-menu" role="menu" aria-label="語言 / Language / Tungumál" hidden>${Object.entries(LANGS).map(([id, [name, code, tag]]) => `<button type="button" role="menuitemradio" tabindex="-1" data-lang="${id}" lang="${tag}"><span class="lang-dot" aria-hidden="true">${code}</span>${name}<svg class="lang-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button>`).join('')}</div>`;
+  const toggle = picker.querySelector('.lang-button');
+  const menu = picker.querySelector('.lang-menu');
+  const items = [...menu.children];
+  function openMenu(open, refocus) {
+    menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) items.find(b => b.dataset.lang === lang).focus({ preventScroll: true });
+    else if (refocus) toggle.focus({ preventScroll: true });
+  }
+  toggle.addEventListener('click', () => openMenu(menu.hidden));
+  menu.addEventListener('click', event => {
+    const item = event.target.closest('[data-lang]');
+    if (!item) return;
+    openMenu(false, true);
+    setLang(item.dataset.lang, true);
+  });
+  picker.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !menu.hidden) { openMenu(false, true); return; }
+    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+    const edge = { Home: 0, End: items.length - 1 }[event.key];
+    if (step === undefined && edge === undefined) return;
+    if (menu.hidden) { if (step) { event.preventDefault(); openMenu(true); } return; }
+    event.preventDefault();
+    items[edge ?? (items.indexOf(document.activeElement) + step + items.length) % items.length].focus();
+  });
+  picker.addEventListener('focusout', event => { if (event.relatedTarget && !picker.contains(event.relatedTarget)) openMenu(false); });
+  document.addEventListener('pointerdown', event => { if (!menu.hidden && !picker.contains(event.target)) openMenu(false); });
   document.querySelector('header .print-actions').before(picker);
 
   function setLang(next, save) {
     lang = LANGS[next] ? next : 'zh';
-    select.value = lang;
+    items.forEach(b => b.setAttribute('aria-checked', String(b.dataset.lang === lang)));
+    toggle.setAttribute('aria-label', `${LANGS[lang][0]} – ${{ zh: '切換語言', en: 'Change language', is: 'Skipta um tungumál' }[lang]}`);
     picker.querySelector('.lang-name').textContent = LANGS[lang][0];
     picker.querySelector('.lang-code').textContent = LANGS[lang][1];
     document.documentElement.lang = LANGS[lang][2];
@@ -124,7 +153,6 @@
     if (tourQuery) renderTourCategory(activeTourCategory);
     if (save) try { localStorage.setItem(KEY, lang); } catch {}
   }
-  select.addEventListener('change', () => setLang(select.value, true));
 
   let saved = new URLSearchParams(location.search).get('lang');
   if (!LANGS[saved]) try { saved = localStorage.getItem(KEY); } catch {}

@@ -233,13 +233,36 @@
 }
 
 /* ---- 語言切換 ---- */
-.lang-switch {
-  position: relative; display: inline-flex; align-items: center; gap: 7px; flex: none; min-height: 42px; padding: 0 15px;
-  border-radius: 999px; background: var(--lilac); color: var(--ink); font-size: 14px; white-space: nowrap;
+.lang-switch { position: relative; flex: none; }
+.lang-button {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 13px 0 15px; border: 0; border-radius: 999px;
+  background: var(--lilac); color: var(--ink); font: inherit; font-size: 14px; white-space: nowrap; cursor: pointer;
 }
-.lang-switch svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
-.lang-switch select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
-.lang-switch:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+.lang-switch svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lang-switch .lang-caret { width: 14px; height: 14px; stroke-width: 2.6; transition: transform .18s; }
+.lang-button[aria-expanded=true] .lang-caret { transform: rotate(180deg); }
+.lang-menu {
+  position: absolute; z-index: 5; top: calc(100% + 10px); right: 0; width: 196px; padding: 8px; border-radius: 26px;
+  background: #fff; box-shadow: 0 12px 34px rgba(75, 58, 87, .22); transform-origin: 85% 0; animation: lang-pop .18s cubic-bezier(.2, .9, .3, 1.3);
+}
+.lang-menu[hidden] { display: none; }
+.lang-menu button {
+  display: flex; align-items: center; gap: 11px; width: 100%; min-height: 50px; padding: 0 12px 0 8px; border: 0; border-radius: 18px;
+  background: none; color: var(--ink); font: inherit; font-size: 15px; text-align: left; cursor: pointer;
+}
+.lang-menu button + button { margin-top: 2px; }
+.lang-dot { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--sky); font-size: 13px; }
+.lang-menu button:nth-child(1) .lang-dot { background: #ffedb3; }
+.lang-menu button:nth-child(3) .lang-dot { background: var(--mint); }
+.lang-menu button:hover, .lang-menu button:focus-visible { background: #f6f0fb; }
+.lang-menu button[aria-checked=true] { background: var(--blush); }
+.lang-check { margin-left: auto; visibility: hidden; }
+.lang-menu .lang-check { color: #a3203f; stroke-width: 3; }
+.lang-menu button[aria-checked=true] .lang-check { visibility: visible; }
+.lang-button:focus-visible, .lang-menu button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.lang-menu button:focus-visible { outline-offset: -3px; }
+@keyframes lang-pop { from { opacity: 0; transform: scale(.92) translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .lang-menu { animation: none; } .lang-switch .lang-caret { transition: none; } }
 .lang-code { display: none; }
 html[lang=en] #photo-dialog.image-error .photo-dialog-media:after { content: "The photo can’t be loaded right now. See the source."; }
 html[lang=is] #photo-dialog.image-error .photo-dialog-media:after { content: "Ekki tókst að hlaða mynd. Skoðaðu upprunann."; }
