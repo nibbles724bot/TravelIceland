@@ -231,3 +231,24 @@
   .cute-blink { transform-box: fill-box; transform-origin: center; animation: cute-blink 5s infinite; }
   @keyframes cute-blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(.1); } }
 }
+
+/* ---- 語言切換 ---- */
+.lang-switch {
+  position: relative; display: inline-flex; align-items: center; gap: 7px; flex: none; min-height: 42px; padding: 0 15px;
+  border-radius: 999px; background: var(--lilac); color: var(--ink); font-size: 14px; white-space: nowrap;
+}
+.lang-switch svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.lang-switch select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+.lang-switch:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+.lang-code { display: none; }
+html[lang=en] #photo-dialog.image-error .photo-dialog-media:after { content: "The photo can’t be loaded right now. See the source."; }
+html[lang=is] #photo-dialog.image-error .photo-dialog-media:after { content: "Ekki tókst að hlaða mynd. Skoðaðu upprunann."; }
+@media print { .lang-switch { display: none; } }
+
+/* ---- 地點縮圖 ---- */
+.map-stop-selected .map-thumb-ring { fill: #ff9fb6; }
+.map-day-photos { display: flex; align-items: flex-start; gap: 12px; margin-top: 10px; padding: 4px 4px 6px; overflow-x: auto; }
+.map-day-photos button { flex: 0 0 96px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+.map-day-photos img { display: block; width: 96px; height: 96px; object-fit: cover; border: 4px solid #fff; border-radius: 26px; box-shadow: 0 3px 10px rgba(75, 58, 87, .18); background: var(--mint); }
+.map-day-photos b { display: block; margin-top: 7px; font-size: 13px; font-weight: 400; line-height: 1.35; overflow-wrap: anywhere; }
+.map-day-photos button:hover img { transform: rotate(-2deg); }

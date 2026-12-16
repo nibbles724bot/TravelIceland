@@ -33,6 +33,19 @@
     background: #ffe1e6; color: #a3203f; font-size: 14px; text-decoration: none;
   }
 
+  .lang-switch { min-height: 40px; padding: 0 12px; gap: 5px; margin-left: auto; }
+  .lang-name { display: none; }
+  .lang-code { display: inline; }
+  .app-sos { flex: none; white-space: nowrap; }
+  .brand { min-width: 0; flex-wrap: nowrap; white-space: nowrap; overflow: hidden; }
+  @media (max-width: 380px) {
+    header { padding-left: 12px; padding-right: 12px; gap: 6px; }
+    .brand { font-size: 15px; }
+    body:not([data-app-sheet=overview]) .brand .mobile-section-name { display: inline; font-size: 17px; }
+    .lang-switch { padding: 0 10px; }
+    .app-sos { padding: 0 11px; font-size: 13px; }
+  }
+
   /* ---- 分頁列：貼齊底部 ----
      底色不透明，Safari 才會把它延伸到網址列後面；:after 補滿列以下的區域。 */
   .mobile-sheet-nav {
