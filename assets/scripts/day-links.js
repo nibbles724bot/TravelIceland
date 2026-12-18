@@ -59,11 +59,10 @@
     history.replaceState(history.state, '', day ? `#day-${day}` : '#itinerary');
     setTitle(day);
   }
-  let queued = false;
+  // 用計時器而不是 requestAnimationFrame：分頁在背景時 rAF 會暫停，追蹤就會卡住
+  let timer = 0;
   addEventListener('scroll', () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => { queued = false; track(); });
+    if (!timer) timer = setTimeout(() => { timer = 0; track(); }, 120);
   }, { passive: true });
 
   // 分享：手機用系統分享，其他複製連結
