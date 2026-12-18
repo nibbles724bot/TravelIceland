@@ -48,8 +48,10 @@
   // 捲動時把網址換成目前那天（不新增瀏覽紀錄）
   function track() {
     if (currentSheet !== 'itinerary') { if (shownDay) setTitle(0); return; }
-    const line = innerHeight * 0.35;
     const cards = [...document.querySelectorAll('#days .day')];
+    if (!cards.length) return;
+    // 卡片停靠線＝scroll-margin（電腦版行程工具列固定在上方）再往下一點
+    const line = (parseFloat(getComputedStyle(cards[0]).scrollMarginTop) || 0) + Math.min(120, innerHeight * 0.2);
     const card = cards.filter(c => c.getBoundingClientRect().top <= line).pop();
     const day = card ? Number(card.id.replace('itinerary-day-', '')) : 0;
     if (day === shownDay) return;
