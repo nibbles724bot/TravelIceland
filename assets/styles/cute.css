@@ -275,3 +275,27 @@ html[lang=is] #photo-dialog.image-error .photo-dialog-media:after { content: "Ek
 .map-day-photos img { display: block; width: 96px; height: 96px; object-fit: cover; border: 4px solid #fff; border-radius: 26px; box-shadow: 0 3px 10px rgba(75, 58, 87, .18); background: var(--mint); }
 .map-day-photos b { display: block; margin-top: 7px; font-size: 13px; font-weight: 400; line-height: 1.35; overflow-wrap: anywhere; }
 .map-day-photos button:hover img { transform: rotate(-2deg); }
+
+/* ---- 每天的網址與分享 ---- */
+.day-title-row .day-share {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-left: 8px; padding: 0 14px 0 12px;
+  border: 0; border-radius: 999px; background: var(--butter); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer;
+}
+.day-share:before { content: "🔗" / ""; font-size: 13px; }
+.day-share:hover { background: #ffe58f; }
+.day-share:focus-visible, .map-day-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.map-day-link {
+  justify-self: start; display: inline-flex; align-items: center; min-height: 40px; margin-top: 6px; padding: 0 16px;
+  border-radius: 999px; background: var(--blush); color: var(--ink); font-size: 14px; text-decoration: none;
+}
+.map-day-link:after { content: "\a0›"; }
+.day.day-arrived { animation: day-arrive 1.6s ease-out; }
+@keyframes day-arrive { 0%, 35% { background: #fff0f5; box-shadow: 0 0 0 10px #fff0f5; } }
+.day-toast {
+  position: fixed; z-index: 70; left: 50%; bottom: calc(var(--mobile-nav-height, 0px) + 24px); transform: translate(-50%, 12px);
+  padding: 12px 20px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+}
+.day-toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .day.day-arrived { animation: none; } .day-toast { transition: none; } }
+@media print { .day-share, .map-day-link, .day-toast { display: none !important; } }

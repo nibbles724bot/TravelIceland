@@ -638,5 +638,9 @@ const I18N_TEXT = {
 "已取消所有勾選": ["All ticks cleared", "Öll hök hreinsuð"],
 "圖片暫時無法顯示，點此查看來源": ["Image unavailable. Tap to see the source", "Mynd ekki tiltæk. Ýttu til að sjá uppruna"],
 "查看來源": ["View source", "Skoða uppruna"],
-"照片暫時無法載入，請查看來源。": ["The photo can’t be loaded right now. See the source.", "Ekki tókst að hlaða mynd. Skoðaðu upprunann."]
+"照片暫時無法載入，請查看來源。": ["The photo can’t be loaded right now. See the source.", "Ekki tókst að hlaða mynd. Skoðaðu upprunann."],
+"分享這天": ["Share", "Deila"],
+"已複製這天的連結": ["Link to this day copied", "Tengill á daginn afritaður"],
+"複製這天的連結": ["Copy the link to this day", "Afrita tengil á daginn"],
+"查看這天的行程": ["See this day’s plan", "Skoða dagskrá dagsins"]
 };

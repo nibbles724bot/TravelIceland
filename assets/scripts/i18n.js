@@ -44,6 +44,8 @@
     [/^(\d+)月：(.+)$/, (a, b) => `${MONTHS[lang][a - 1]}: ${t(b)}`],
     [/^搜尋：(.+)$/, a => `${text('Search', 'Leit')}: ${a}`],
     [/^(南岸|東部|北部|斯奈山) (\d+) 晚$/, (a, b) => `${REGION[a][lang === 'en' ? 0 : 1]} ${b} ${text('nights', 'nætur')}`],
+    [/^第 (\d+) 天・(.+)｜小兔去冰島$/, (a, b) => `${text('Day', 'Dagur')} ${a} · ${t(b)} | ${t('小兔去冰島')}`],
+    [/^分享第 (\d+) 天的連結$/, a => text(`Share the link to Day ${a}`, `Deila tengli á dag ${a}`)],
     [/^(總覽|航班|行程|預算|準備|活動|挪威)(分頁|內容)$/, a => t(a)]
   ];
 
@@ -97,6 +99,7 @@
 
   // 搜尋：也比對目前語言的譯文，並容許省略重音（jokulsarlon → Jökulsárlón）
   const fold = s => s.toLocaleLowerCase().replace(/\u00ad/g, '').replace(/ð/g, 'd').replace(/þ/g, 'th').replace(/æ/g, 'ae').normalize('NFD').replace(/[̀-ͯ]/g, '');
+  window.i18nText = t;
   window.i18nMatch = (parts, query) => fold(parts.map(p => t(String(p))).join(' ')).includes(fold(query));
 
   // 冰島文版改連官方冰島文頁面
