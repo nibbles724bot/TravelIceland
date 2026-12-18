@@ -2,7 +2,8 @@
 (() => {
   const ROUTE = /^#(?:day-?|itinerary-day-)(\d{1,2})$/;
   const baseTitle = document.title;
-  const instant = { behavior: 'instant', block: 'start' };
+  // 自己算位置：這頁的 scrollIntoView 會停在 scroll-margin 下方很遠的地方
+  const align = card => scrollTo({ top: scrollY + card.getBoundingClientRect().top - (parseFloat(getComputedStyle(card).scrollMarginTop) || 0), behavior: 'instant' });
   const dayFromHash = () => {
     const day = Number((location.hash.match(ROUTE) || [])[1]);
     return day >= 1 && day <= trips.length ? day : 0;
@@ -28,11 +29,11 @@
     if (!document.querySelector('#itinerary-day-' + day)) { resetDayFilters(); render(String(Math.ceil(day / 7))); }
     const card = document.querySelector('#itinerary-day-' + day);
     arriving = true;
-    card.scrollIntoView(instant);
+    align(card);
     setTitle(day);
     card.classList.remove('day-arrived'); void card.offsetWidth; card.classList.add('day-arrived');
     // 字型或圖片載入後版面可能移動，再對準一次（使用者已經自己捲動就不動）
-    const settle = () => { if (arriving) card.scrollIntoView(instant); };
+    const settle = () => { if (arriving) align(card); };
     document.fonts?.ready.then(settle);
     setTimeout(() => { settle(); arriving = false; }, 700);
   }
